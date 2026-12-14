@@ -20,6 +20,16 @@ export const updatedSettings: SiteSettings = {
 
 export const updatedProjects: Project[] = [
   {
+    id: 'wordpress-qa',
+    title: 'WordPress Form Testing',
+    category: 'web',
+    description: 'Explore 12 checks on a WordPress settings form, from missing calendar options to fields that came back blank after a successful save.',
+    image: 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20900%20500%22%3E%3Crect%20width%3D%22900%22%20height%3D%22500%22%20fill%3D%22%23101b32%22%2F%3E%3Cg%20font-family%3D%22Arial%2Csans-serif%22%20fill%3D%22%23f3f7ff%22%3E%3Ctext%20x%3D%22130%22%20y%3D%22142%22%20font-size%3D%2224%22%20letter-spacing%3D%224%22%20fill%3D%22%237ce7dc%22%3EWORDPRESS%20%2F%20QA%3C%2Ftext%3E%3Ctext%20x%3D%22128%22%20y%3D%22228%22%20font-size%3D%2256%22%20font-weight%3D%22700%22%3EForm%20testing%3C%2Ftext%3E%3Crect%20x%3D%22130%22%20y%3D%22276%22%20width%3D%2245%22%20height%3D%2224%22%20rx%3D%225%22%20fill%3D%22%237ce7dc%22%2F%3E%3Crect%20x%3D%22183%22%20y%3D%22276%22%20width%3D%2245%22%20height%3D%2224%22%20rx%3D%225%22%20fill%3D%22%237ce7dc%22%2F%3E%3Crect%20x%3D%22236%22%20y%3D%22276%22%20width%3D%2245%22%20height%3D%2224%22%20rx%3D%225%22%20fill%3D%22%237ce7dc%22%2F%3E%3Crect%20x%3D%22289%22%20y%3D%22276%22%20width%3D%2245%22%20height%3D%2224%22%20rx%3D%225%22%20fill%3D%22%237ce7dc%22%2F%3E%3Crect%20x%3D%22342%22%20y%3D%22276%22%20width%3D%2245%22%20height%3D%2224%22%20rx%3D%225%22%20fill%3D%22%237ce7dc%22%2F%3E%3Crect%20x%3D%22395%22%20y%3D%22276%22%20width%3D%2245%22%20height%3D%2224%22%20rx%3D%225%22%20fill%3D%22%23ffad95%22%2F%3E%3Crect%20x%3D%22448%22%20y%3D%22276%22%20width%3D%2245%22%20height%3D%2224%22%20rx%3D%225%22%20fill%3D%22%23ffad95%22%2F%3E%3Crect%20x%3D%22501%22%20y%3D%22276%22%20width%3D%2245%22%20height%3D%2224%22%20rx%3D%225%22%20fill%3D%22%23ffad95%22%2F%3E%3Crect%20x%3D%22554%22%20y%3D%22276%22%20width%3D%2245%22%20height%3D%2224%22%20rx%3D%225%22%20fill%3D%22%23ffad95%22%2F%3E%3Crect%20x%3D%22607%22%20y%3D%22276%22%20width%3D%2245%22%20height%3D%2224%22%20rx%3D%225%22%20fill%3D%22%23ffad95%22%2F%3E%3Crect%20x%3D%22660%22%20y%3D%22276%22%20width%3D%2245%22%20height%3D%2224%22%20rx%3D%225%22%20fill%3D%22%23ffad95%22%2F%3E%3Crect%20x%3D%22713%22%20y%3D%22276%22%20width%3D%2245%22%20height%3D%2224%22%20rx%3D%225%22%20fill%3D%22%23ffad95%22%2F%3E%3Ctext%20x%3D%22130%22%20y%3D%22360%22%20font-size%3D%2229%22%3E12%20checks%20%20%20%2F%20%20%205%20passed%20%20%20%2F%20%20%207%20failed%3C%2Ftext%3E%3C%2Fg%3E%3C%2Fsvg%3E',
+    tags: ['WordPress', 'QA', 'Form Validation', 'Functional Testing'],
+    link: '/wordpress-qa.html',
+    featured: true,
+  },
+  {
     id: 'portfolio-platform',
     title: 'Sam Portfolio Platform',
     category: 'web',
