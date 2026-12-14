@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WordPress form testing | Samuel Animashaun</title>
+<style>
+body{margin:auto;padding:4vw;max-width:880px;background:#0b1120;color:#eef4ff;font:17px/1.6 system-ui}a,b,small{color:#7ce7dc}h1{font-size:clamp(36px,6vw,62px);line-height:1.08;letter-spacing:-.04em;margin:.35em 0}p{max-width:70ch;color:#c4d2e7}header{margin:3rem 0}h2{margin-top:2em}button{cursor:pointer;border:1px solid #8190ab;background:none;color:inherit;border-radius:30px;padding:.55em 1em;margin:0 4px 12px 0;font:inherit}button[aria-pressed=true]{background:#7ce7dc;color:#081327}article{padding:1em 0;display:grid;grid-template-columns:4em 9em 1fr;border-top:1px solid #34425b}article p{margin:0}article[data-status=Fail] b{color:#ffad95}[hidden]{display:none}footer{margin-top:3em;border-top:1px solid #34425b;padding-top:1em}@media(max-width:600px){article{grid-template-columns:4em auto}article p{grid-column:1/-1}button{font-size:14px}}
+</style>
+<main><a href="https://sam-portfolio.com/#projects">← Samuel Animashaun · Projects</a>
+<header><small>QUALITY ASSURANCE &nbsp; / &nbsp; DECEMBER 2026</small>
+<h1>What happens after you click Save?</h1>
+<p>A WordPress settings form confirmed a successful save, yet the nickname and website fields came back blank. A second attempt with different values produced the same result.</p>
+<b>12 checks &nbsp; · &nbsp; 5 passed &nbsp; · &nbsp; 7 failed</b></header>
+<h2>How the form was tested</h2>
+<p>The test environment used Chrome and WordPress 7.2 on a temporary Playground site. The checks used fictional profile details and compared the visible form with the expected outcome. A blank field after saving could indicate a display or storage issue. Database contents were outside the scope of this test.</p>
+<h2>Test results</h2>
+<button aria-pressed="true" data-filter="All">All 12</button><button aria-pressed="false" data-filter="Fail">Failed 7</button><button aria-pressed="false" data-filter="Pass">Passed 5</button>
+<section aria-label="Checks">
+<article data-status="Fail"><b>Fail</b><strong>Nickname</strong><p>Save two different nicknames in turn. The field came back empty after each save.</p></article>
+<article data-status="Fail"><b>Fail</b><strong>Website</strong><p>Save two valid HTTPS links separately. Neither link appeared when the form returned.</p></article>
+<article data-status="Fail"><b>Fail</b><strong>Nickname</strong><p>Leave the required nickname blank. The form confirmed the save without asking for a nickname.</p></article>
+<article data-status="Fail"><b>Fail</b><strong>Email</strong><p>Remove the required email address. The form confirmed the save with an empty field.</p></article>
+<article data-status="Fail"><b>Fail</b><strong>Address</strong><p>Leave the unmarked address field blank. The form demanded an address despite the missing required marker.</p></article>
+<article data-status="Fail"><b>Fail</b><strong>Birth month</strong><p>Look for all twelve months. The list jumped from September to November.</p></article>
+<article data-status="Fail"><b>Fail</b><strong>Birth date</strong><p>Try 31 February 2000. The form confirmed the save and displayed the impossible date.</p></article>
+<article data-status="Pass"><b>Pass</b><strong>Full name</strong><p>Clear the required name. A warning identified the missing name.</p></article>
+<article data-status="Pass"><b>Pass</b><strong>Full name</strong><p>Enter a surname with an apostrophe. The punctuation remained intact.</p></article>
+<article data-status="Pass"><b>Pass</b><strong>Birth date</strong><p>Enter 29 February 2000. The form retained the valid leap date.</p></article>
+<article data-status="Pass"><b>Pass</b><strong>Birth year</strong><p>Enter letters instead of a year. A warning explained the allowed range.</p></article>
+<article data-status="Pass"><b>Pass</b><strong>Email</strong><p>Enter a word without an @ sign. The form flagged the invalid address.</p></article>
+</section>
+<h2>What to fix first</h2><p>Start with the save confirmation. Verify that both fields survive a fresh visit before showing success. Then align required markers with validation and check complete calendar dates, including leap years and October birthdays.</p></main>
+<footer><a href="https://sam-portfolio.com/#projects">Back to portfolio</a></footer>
+<script>
+const filters=document.querySelectorAll('button');
+filters.forEach(button=>button.onclick=()=>{
+ filters.forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
+ document.querySelectorAll('article').forEach(row=>row.hidden=button.dataset.filter!=='All'&&row.dataset.status!==button.dataset.filter);
+});
+</script></html>
