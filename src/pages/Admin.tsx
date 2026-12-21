@@ -1,4 +1,4 @@
-import { FormEvent, useEffect, useState } from 'react';
+import { FormEvent, type ReactNode, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Award, Briefcase, Check, Code2, FileText, FolderOpen, LogOut, Pencil, Plus, Save, Settings, Trash2, X } from 'lucide-react';
 import { usePortfolio } from '../context/PortfolioContext';
@@ -275,11 +275,11 @@ export default function Admin() {
   );
 }
 
-function Panel({ title, description, children }: { title: string; description: string; children: React.ReactNode }) {
+function Panel({ title, description, children }: { title: string; description: string; children: ReactNode }) {
   return <section className="min-w-0 rounded-2xl border border-dark-800 bg-dark-900/70 p-4 shadow-xl shadow-black/10 sm:p-6"><div className="mb-5"><h2 className="font-display text-xl font-bold">{title}</h2><p className="mt-1 text-sm text-dark-400">{description}</p></div>{children}</section>;
 }
 
-function ListPanel({ title, children }: { title: string; children: React.ReactNode }) {
+function ListPanel({ title, children }: { title: string; children: ReactNode }) {
   return <section className="min-w-0 rounded-2xl border border-dark-800 bg-dark-900/70 p-4 sm:p-6"><h2 className="mb-4 font-display text-xl font-bold">{title}</h2><div className="space-y-2">{children}</div></section>;
 }
 
@@ -287,7 +287,7 @@ function ContentRow({ title, meta, onEdit, onDelete }: { title: string; meta: st
   return <article className="flex min-w-0 flex-col gap-3 rounded-xl border border-dark-800 bg-dark-950/40 p-3 sm:flex-row sm:items-center"><div className="min-w-0 flex-1"><h3 className="truncate font-medium text-white">{title}</h3><p className="truncate text-xs capitalize text-dark-400">{meta}</p></div><div className="flex shrink-0 gap-2"><button className="secondary-button" onClick={onEdit}><Pencil className="h-4 w-4" />Edit</button><button className="secondary-button text-red-200 hover:bg-red-500/10" onClick={onDelete}><Trash2 className="h-4 w-4" />Delete</button></div></article>;
 }
 
-function Field({ label, children }: { label: string; children: React.ReactNode }) {
+function Field({ label, children }: { label: string; children: ReactNode }) {
   return <label className="block min-w-0 text-sm font-medium text-dark-300">{label}{children}</label>;
 }
 
