@@ -1,19 +1,20 @@
 {
   "name": "portfolio-backend",
   "version": "1.0.0",
-  "description": "",
+  "private": true,
+  "description": "Secure API for the Sam Portfolio admin dashboard",
   "main": "server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "node server.js"
+    "start": "node server.js",
+    "create-admin": "node scripts/create-admin.js"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
   "type": "commonjs",
   "dependencies": {
-    "cors": "^2.8.6",
+    "bcryptjs": "^2.4.3",
+    "connect-pg-simple": "^10.0.0",
+    "dotenv": "^16.4.7",
     "express": "^5.2.1",
-    "mysql2": "^3.20.0"
+    "express-session": "^1.18.1",
+    "pg": "^8.13.1"
   }
 }
