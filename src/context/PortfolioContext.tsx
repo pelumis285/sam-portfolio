@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState } from 'react';
+import React, { createContext, useContext, useEffect, useState } from 'react';
 import type { Experience, Project, SiteSettings, Skill, Testimonial } from '../data/portfolioData';
 import {
   updatedExperiences,
@@ -8,7 +8,7 @@ import {
   updatedTestimonials,
 } from '../data/portfolioUpdates';
 
-type PortfolioData = {
+export type PortfolioData = {
   settings: SiteSettings;
   projects: Project[];
   skills: Skill[];
@@ -28,18 +28,7 @@ type PortfolioContextValue = PortfolioData & {
   savePortfolioData: (value: Partial<PortfolioData>) => Promise<void>;
 };
 
-const STORAGE_KEY = 'sam_portfolio_content_v2';
 const PortfolioContext = createContext<PortfolioContextValue | null>(null);
-
-function readStoredData(): PortfolioData {
-  try {
-    const stored = localStorage.getItem(STORAGE_KEY);
-    if (stored) return { ...getDefaultData(), ...JSON.parse(stored) };
-  } catch (error) {
-    console.error('Unable to read saved portfolio data.', error);
-  }
-  return getDefaultData();
-}
 
 function getDefaultData(): PortfolioData {
   return {
@@ -51,23 +40,65 @@ function getDefaultData(): PortfolioData {
   };
 }
 
+function mergePortfolioData(value: Partial<PortfolioData>): PortfolioData {
+  return {
+    ...getDefaultData(),
+    ...value,
+    settings: { ...getDefaultData().settings, ...value.settings },
+  };
+}
+
 export const PortfolioProvider = ({ children }: { children: React.ReactNode }) => {
-  const [portfolioData, setPortfolioData] = useState<PortfolioData>(readStoredData);
+  const [portfolioData, setPortfolioData] = useState<PortfolioData>(getDefaultData);
+
+  useEffect(() => {
+    let mounted = true;
+
+    fetch('/api/portfolio', { credentials: 'same-origin' })
+      .then(async (response) => {
+        if (!response.ok) throw new Error('Portfolio API is unavailable.');
+        return response.json();
+      })
+      .then((remoteData: Partial<PortfolioData>) => {
+        if (mounted && remoteData && typeof remoteData === 'object') {
+          setPortfolioData(mergePortfolioData(remoteData));
+        }
+      })
+      .catch(() => {
+        // The public portfolio continues to use source-controlled defaults until
+        // the API is deployed. Admin saves are never silently stored in the browser.
+      });
+
+    return () => {
+      mounted = false;
+    };
+  }, []);
 
   const savePortfolioData = async (value: Partial<PortfolioData>) => {
     const nextData = { ...portfolioData, ...value };
+    const response = await fetch('/api/portfolio', {
+      method: 'PUT',
+      credentials: 'same-origin',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(nextData),
+    });
+
+    if (!response.ok) {
+      const error = await response.json().catch(() => null);
+      throw new Error(error?.message || 'Unable to save portfolio changes.');
+    }
+
     setPortfolioData(nextData);
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(nextData));
   };
 
-  const updateSettings = (settings: SiteSettings) => void savePortfolioData({ settings });
-  const updateProjects = (projects: Project[]) => void savePortfolioData({ projects });
-  const updateSkills = (skills: Skill[]) => void savePortfolioData({ skills });
-  const updateExperiences = (experiences: Experience[]) => void savePortfolioData({ experiences });
-  const updateTestimonials = (testimonials: Testimonial[]) => void savePortfolioData({ testimonials });
+  const updateSettings = (settings: SiteSettings) => setPortfolioData((current) => ({ ...current, settings }));
+  const updateProjects = (projects: Project[]) => setPortfolioData((current) => ({ ...current, projects }));
+  const updateSkills = (skills: Skill[]) => setPortfolioData((current) => ({ ...current, skills }));
+  const updateExperiences = (experiences: Experience[]) => setPortfolioData((current) => ({ ...current, experiences }));
+  const updateTestimonials = (testimonials: Testimonial[]) => setPortfolioData((current) => ({ ...current, testimonials }));
 
   const addProject = (project: Project) => updateProjects([...portfolioData.projects, project]);
-  const removeProject = (id: string) => updateProjects(portfolioData.projects.filter(project => project.id !== id));
+  const removeProject = (id: string) => updateProjects(portfolioData.projects.filter((project) => project.id !== id));
 
   return (
     <PortfolioContext.Provider value={{
