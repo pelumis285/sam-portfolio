@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en-CA">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="QA case study for the Sam Portfolio web platform by Samuel Oluwapelumi Animashaun." />
+    <meta name="robots" content="index, follow" />
+    <title>Sam Portfolio QA Case Study | Samuel Animashaun</title>
+    <style>
+      :root { color-scheme: dark; --bg: #07111f; --panel: #101e31; --line: #2d4765; --text: #edf5ff; --muted: #a8bdd5; --accent: #66e0d1; --warn: #ffb38e; }
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: ui-sans-serif, system-ui, sans-serif; background: radial-gradient(circle at top right, #113a55, transparent 38%), var(--bg); color: var(--text); line-height: 1.6; }
+      main { max-width: 980px; margin: auto; padding: 64px 24px; }
+      a { color: var(--accent); }
+      .eyebrow { color: var(--accent); font-weight: 700; letter-spacing: .12em; text-transform: uppercase; font-size: .78rem; }
+      h1 { font-size: clamp(2.2rem, 6vw, 4.5rem); line-height: 1.05; margin: .4rem 0 1.2rem; }
+      h2 { margin-top: 2.6rem; }
+      .lead { color: var(--muted); font-size: 1.15rem; max-width: 760px; }
+      .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; margin: 28px 0; }
+      .card { background: color-mix(in srgb, var(--panel) 92%, transparent); border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
+      .card strong { display: block; font-size: 1.7rem; color: var(--accent); }
+      .status { display: inline-block; padding: .35rem .7rem; border-radius: 999px; background: #103f39; color: var(--accent); font-weight: 700; }
+      .pending { background: #462a1d; color: var(--warn); }
+      ul { padding-left: 1.2rem; }
+      footer { margin-top: 48px; color: var(--muted); font-size: .92rem; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p class="eyebrow">Quality Assurance Case Study</p>
+      <h1>Sam Portfolio QA Regression Project</h1>
+      <p class="lead">A structured quality-assurance test cycle for a personal portfolio platform. The work protects the established visual design while validating content updates, public navigation, SEO assets, build quality, and release readiness.</p>
+
+      <div class="grid">
+        <section class="card"><strong>13</strong><span>documented test cases</span></section>
+        <section class="card"><strong>7</strong><span>tracked defects and risks</span></section>
+        <section class="card"><strong>1</strong><span>automated production-build check</span></section>
+      </div>
+
+      <h2>QA Responsibilities</h2>
+      <ul>
+        <li>Created a risk-based test plan and release criteria.</li>
+        <li>Designed smoke, functional, regression, SEO, responsive, accessibility, security-boundary, and upload-retest test cases.</li>
+        <li>Logged defects with severity, status, evidence, and retest criteria.</li>
+        <li>Used GitHub Issues, Pull Requests, and GitHub Actions to document and automate the QA workflow.</li>
+      </ul>
+
+      <h2>Retest Result</h2>
+      <p><span class="status">Passed: production build smoke test</span></p>
+      <p>The GitHub Actions build successfully installed dependencies, built the Vite portfolio application, and confirmed that the production artifact was created.</p>
+      <p><span class="status pending">Pending: live deployment retest</span></p>
+      <p>Public homepage, project content, mobile behavior, SEO endpoints, and historic upload issues require a live deployed environment before they can be approved. This distinction is intentional: quality assurance reports should never claim a test passed without evidence.</p>
+
+      <h2>Tools and Methods</h2>
+      <p>GitHub, GitHub Issues, Pull Requests, GitHub Actions, Vite production builds, smoke testing, functional testing, regression testing, exploratory testing, defect lifecycle management, and release-readiness reporting.</p>
+
+      <p><a href="https://github.com/pelumis285/sam-portfolio/pull/2">View the QA pull request</a></p>
+      <footer>Prepared by Samuel Oluwapelumi Animashaun. This case study reflects a real QA workflow and distinguishes verified results from checks awaiting execution.</footer>
+    </main>
+  </body>
+</html>

@@ -30,6 +30,17 @@ export const updatedProjects: Project[] = [
     featured: true,
   },
   {
+    id: 'sam-portfolio-qa',
+    title: 'Sam Portfolio QA Regression Project',
+    category: 'web',
+    description:
+      'Created a structured QA regression project for my portfolio platform, including a test plan, functional and regression test cases, a defect log, release criteria, and a GitHub Actions build smoke test while preserving the existing UI design.',
+    image: 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20900%20500%22%3E%3Crect%20width%3D%22900%22%20height%3D%22500%22%20fill%3D%22%23101b32%22%2F%3E%3Cg%20font-family%3D%22Arial%2Csans-serif%22%20fill%3D%22%23f3f7ff%22%3E%3Ctext%20x%3D%22130%22%20y%3D%22142%22%20font-size%3D%2224%22%20letter-spacing%3D%224%22%20fill%3D%22%237ce7dc%22%3EQUALITY%20ASSURANCE%3C%2Ftext%3E%3Ctext%20x%3D%22128%22%20y%3D%22228%22%20font-size%3D%2256%22%20font-weight%3D%22700%22%3EPortfolio%20QA%3C%2Ftext%3E%3Cpath%20d%3D%22M135%20305h220%22%20stroke%3D%22%237ce7dc%22%20stroke-width%3D%2212%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M135%20355h410%22%20stroke%3D%22%23ffad95%22%20stroke-width%3D%2212%22%20stroke-linecap%3D%22round%22%2F%3E%3Ctext%20x%3D%22130%22%20y%3D%22430%22%20font-size%3D%2229%22%3ETest%20plan%20%2F%20Defect%20log%20%2F%20Regression%20testing%3C%2Ftext%3E%3C%2Fg%3E%3C%2Fsvg%3E',
+    tags: ['Quality Assurance', 'Regression Testing', 'Test Cases', 'GitHub Actions'],
+    link: '/portfolio-qa.html',
+    featured: true,
+  },
+  {
     id: 'portfolio-platform',
     title: 'Sam Portfolio Platform',
     category: 'web',
