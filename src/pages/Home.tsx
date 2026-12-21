@@ -14,8 +14,8 @@ export default function Home() {
       <HeroSection />
       <AboutSection />
       <SkillsSection />
-      <ProjectsSection />
       <QACaseStudies />
+      <ProjectsSection />
       <ExperienceSection />
       <TestimonialsSection />
       <ContactSection />

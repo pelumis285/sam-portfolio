@@ -66,6 +66,12 @@ export default function QACaseStudies() {
         <p className="mb-2 text-sm font-semibold tracking-wide text-primary-300">SOFTWARE QUALITY ASSURANCE</p>
         <h2 id="qa-heading" className="font-display text-3xl font-bold sm:text-4xl">QA Case Studies</h2>
         <p className="mt-4 max-w-3xl text-dark-200">Self-directed test briefs from my web and app projects. Planned checks, source evidence, and documented results are reported separately.</p>
+        <article id="qa-wordpress" aria-labelledby="qa-title-wordpress" className="glass-card mt-6 scroll-mt-24 rounded-2xl p-5 sm:p-7">
+          <p className="text-sm font-semibold text-primary-300">EXECUTED MANUAL TEST REPORT</p>
+          <h3 id="qa-title-wordpress" className="mt-2 font-display text-2xl font-bold">WordPress Form Testing</h3>
+          <p className="mt-2 text-dark-200">12 checks: 5 passed and 7 failed. The report records expected and observed behavior after saving, along with fix priorities.</p>
+          <p className="mt-4"><a className={link} href="/wordpress-qa.html">Read the WordPress form testing report</a></p>
+        </article>
         <ul aria-label="Jump to a featured case study" className="my-6 flex flex-wrap gap-x-5 gap-y-3">
           {qaCases.filter(item => item.featured).map(item => <li key={item.id}><a className={link} href={`#qa-${item.id}`}>{item.title}</a></li>)}
         </ul>
