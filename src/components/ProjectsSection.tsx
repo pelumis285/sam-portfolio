@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ExternalLink, FolderOpen } from 'lucide-react';
+import { ExternalLink, FileText, FolderOpen } from 'lucide-react';
 import { usePortfolio } from '../context/PortfolioContext';
 
 export default function ProjectsSection() {
@@ -87,6 +87,15 @@ export default function ProjectsSection() {
                     </span>
                   ))}
                 </div>
+                {project.attachments && project.attachments.length > 0 && (
+                  <div className="mt-4 flex flex-wrap gap-2">
+                    {project.attachments.map((attachment) => (
+                      <a key={attachment.id} href={attachment.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-lg border border-primary-500/30 px-2 py-1 text-xs text-primary-300 hover:bg-primary-500/10">
+                        <FileText className="h-3 w-3" /> {attachment.name}
+                      </a>
+                    ))}
+                  </div>
+                )}
               </div>
             </div>
           ))}

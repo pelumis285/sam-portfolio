@@ -1,3 +1,11 @@
+export interface PortfolioAttachment {
+  id: string;
+  name: string;
+  url: string;
+  type: string;
+  size: number;
+}
+
 export interface Project {
   id: string;
   title: string;
@@ -7,6 +15,7 @@ export interface Project {
   tags: string[];
   link?: string;
   featured: boolean;
+  attachments?: PortfolioAttachment[];
 }
 
 export interface Experience {
@@ -17,6 +26,7 @@ export interface Experience {
   period: string;
   description: string;
   type: 'work' | 'education' | 'certification';
+  attachments?: PortfolioAttachment[];
 }
 
 export interface Skill {
