@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Briefcase, GraduationCap, Award, MapPin, Calendar } from 'lucide-react';
+import { Briefcase, GraduationCap, Award, MapPin, Calendar, FileText } from 'lucide-react';
 import { usePortfolio } from '../context/PortfolioContext';
 
 export default function ExperienceSection() {
@@ -68,6 +68,15 @@ export default function ExperienceSection() {
                       <span className="flex items-center gap-1"><MapPin className="w-3 h-3" />{exp.location}</span>
                     </div>
                     <p className="text-dark-300 text-sm leading-relaxed">{exp.description}</p>
+                    {exp.attachments && exp.attachments.length > 0 && (
+                      <div className="mt-4 flex flex-wrap gap-2">
+                        {exp.attachments.map((attachment) => (
+                          <a key={attachment.id} href={attachment.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-lg border border-primary-500/30 px-2 py-1 text-xs text-primary-300 hover:bg-primary-500/10">
+                            <FileText className="h-3 w-3" /> {attachment.name}
+                          </a>
+                        ))}
+                      </div>
+                    )}
                   </div>
                 </div>
 
