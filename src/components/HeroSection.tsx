@@ -1,4 +1,4 @@
-import { ArrowDown, Download, ExternalLink } from 'lucide-react';
+import { ArrowDown, Download } from 'lucide-react';
 import { usePortfolio } from '../context/PortfolioContext';
 
 const githubProfileImage = 'https://avatars.githubusercontent.com/u/88655835?v=4';
@@ -47,9 +47,9 @@ export default function HeroSection() {
               Based in Barrie, Ontario, Canada.
             </p>
             <div className="mt-8 flex flex-wrap gap-4 justify-center lg:justify-start animate-fade-in-up" style={{ animationDelay: '0.8s' }}>
-              <a href={settings.driveLink} target="_blank" rel="noopener noreferrer" className="group inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-primary-600 to-primary-500 hover:from-primary-500 hover:to-accent-500 text-white font-semibold rounded-xl shadow-lg shadow-primary-500/25 hover:shadow-primary-500/40 transition-all duration-300 hover:-translate-y-1">
-                <ExternalLink className="w-5 h-5 group-hover:rotate-12 transition-transform" />
-                View My Work
+              <a href="#qa" className="group inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-primary-600 to-primary-500 hover:from-primary-500 hover:to-accent-500 text-white font-semibold rounded-xl shadow-lg shadow-primary-500/25 hover:shadow-primary-500/40 transition-all duration-300 hover:-translate-y-1">
+                <ArrowDown className="w-5 h-5 group-hover:rotate-12 transition-transform" />
+                View QA Case Studies
               </a>
               <a href="#contact" onClick={(event) => {
                 event.preventDefault();
